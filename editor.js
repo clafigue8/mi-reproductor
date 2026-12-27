@@ -149,7 +149,7 @@ MR.hooks.leave = () => {
 };
 MR.hooks.started = (info, opts) => {
   projLoaded = !!opts.project;
-  lastT = opts.at || 0;
+  lastT = (opts.at || 0) - 0.01;
   endEl.hidden = true;
   const c = proj && proj.clips[curIdx];
   if (projLoaded && playing && c && c.fade) {
@@ -177,9 +177,10 @@ MR.hooks.tick = () => {
       if (l.stop && lastT < l.t0 && t >= l.t0 && t < l.t0 + 1.5) { MR.P.pause(); break; }
     }
   }
-  lastT = t;
+  if (!(MR.P.st.paused && lastT < t0start())) lastT = t;
   renderLayers();
 };
+function t0start() { const c = proj.clips[curIdx]; return c ? (c.in || 0) : 0; }
 
 /* ---------- Capas sobre el video ---------- */
 function layerStyle(el, l) {
@@ -464,7 +465,7 @@ function addLayer(l) {
   if (curIdx !== clipIndex(selClip)) loadClip(clipIndex(selClip), false);
 }
 $('addText').addEventListener('click', () => { if (selClip) addLayer({ type: 'text', text: 'Tu texto', w: 5, color: '#ffffff', bg: 'dark', y: 80 }); });
-$('addBtn').addEventListener('click', () => { if (selClip) addLayer({ type: 'text', text: 'Toca aquí', w: 4, color: '#1a0a0e', bg: 'acc', y: 75, act: { type: 'seek', t: 0 }, stop: true }); });
+$('addBtn').addEventListener('click', () => { if (selClip) addLayer({ type: 'text', text: 'Toca aquí', w: 4, color: '#1a0a0e', bg: 'acc', y: 55, act: { type: 'seek', t: 0 }, stop: true }); });
 $('addImg').addEventListener('change', async e => {
   const f = e.target.files && e.target.files[0];
   e.target.value = '';
