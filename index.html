@@ -148,18 +148,21 @@ form{display:flex;gap:8px}
 #player.cine{position:fixed;inset:0;z-index:50;background:#000;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 #player.cine .stage{flex:1;aspect-ratio:auto;border-radius:0}
 #player.cine .bar{margin:0;border-radius:0;border:0;border-top:1px solid var(--line)}
-section.recent{margin:28px 0 10px}
+section.recent,section.nube{margin:28px 0 10px}
+.nact{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.nact .btn{display:inline-flex;align-items:center;justify-content:center;cursor:pointer;position:relative}
+#nList .x.arm{color:var(--acc);font-size:13px;font-weight:700}
 .hd{display:flex;align-items:center;justify-content:space-between;gap:10px}
 h2{font:600 24px/1.1 Outfit,sans-serif;margin:0}
 .link{background:none;border:0;color:var(--mut);min-height:44px;padding:0 4px;font-size:14px;text-decoration:underline}
-#list{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
-#list li{display:flex;align-items:stretch;background:var(--s1);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-#list .open{flex:1;text-align:start;background:none;border:0;padding:12px 14px;display:grid;gap:4px}
-#list .t{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#list .m{font-size:13px;color:var(--mut)}
-#list .pr{height:4px;border-radius:2px;background:var(--s2);overflow:hidden}
-#list .pr i{display:block;height:100%;background:var(--acc)}
-#list .x{width:48px;border:0;border-left:1px solid var(--line);background:none;color:var(--mut);font-size:20px}
+#list,#nList{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+#list li,#nList li{display:flex;align-items:stretch;background:var(--s1);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+#list .open,#nList .open{flex:1;text-align:start;background:none;border:0;padding:12px 14px;display:grid;gap:4px}
+#list .t,#nList .t{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#list .m,#nList .m{font-size:13px;color:var(--mut)}
+#list .pr,#nList .pr{height:4px;border-radius:2px;background:var(--s2);overflow:hidden}
+#list .pr i,#nList .pr i{display:block;height:100%;background:var(--acc)}
+#list .x,#nList .x{width:48px;border:0;border-left:1px solid var(--line);background:none;color:var(--mut);font-size:20px}
 .none{color:var(--mut);margin:12px 0 0}
 .help{margin:28px 0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
 .help div{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
@@ -266,6 +269,18 @@ footer{border-top:1px solid var(--line);padding:18px 0 calc(18px + env(safe-area
   </div>
   <div class="exp" id="exp" hidden><div class="expbar"><i id="expI"></i></div><p id="expT"></p><div class="acts" id="expA"></div></div>
   <p class="fxn" id="edNote"></p>
+</section>
+
+<section class="nube" id="nube" aria-label="Mi nube">
+  <div class="hd"><h2>Mi nube</h2><button class="link" id="gOut" type="button" hidden>Salir</button></div>
+  <p class="none" id="nTxt">Sube videos del teléfono a tu Google Drive y míralos en la compu o en cualquier aparato, entrando a esta misma página.</p>
+  <div class="nact">
+    <button class="btn main" id="gIn" type="button">Entrar con Google</button>
+    <label class="btn" id="nUpL" hidden>Subir videos<input type="file" id="nUp" accept="video/*" multiple style="position:absolute;width:1px;height:1px;opacity:0"></label>
+    <button class="btn" id="nRef" type="button" hidden>Actualizar</button>
+  </div>
+  <div class="exp" id="nProg" hidden><div class="expbar"><i id="nBar"></i></div><p id="nPT"></p><div class="acts"><button class="sm" id="nCancel" type="button">Cancelar</button></div></div>
+  <ul id="nList"></ul>
 </section>
 
 <section class="recent">
@@ -793,7 +808,8 @@ applyFx();
 function addHist(info, title) {
   let h = store.get('hist', []);
   const old = h.find(x => x.key === info.key);
-  const item = { key: info.key, url: info.local ? '' : info.url, kind: info.kind, site: info.site || '', title: title || (old && old.title) || info.title || nameFromUrl(info.url || ''), at: Date.now(), local: !!info.local };
+  const cloud = !!info.drive;
+  const item = { key: info.key, url: info.local && !cloud ? '' : info.url, kind: info.kind, site: info.site || '', title: title || (old && old.title) || info.title || nameFromUrl(info.url || ''), at: Date.now(), local: !!info.local && !cloud };
   h = [item].concat(h.filter(x => x.key !== info.key)).slice(0, 30);
   store.set('hist', h);
   renderHist();
@@ -856,6 +872,7 @@ $('list').addEventListener('click', e => {
   if (!op) return;
   const x = h[+op.dataset.i];
   if (!x) return;
+  if (/^drive:/.test(x.url || '') && MR.hooks.openDrive) { MR.hooks.openDrive(x.url.slice(6), x.title); $('player').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
   if (x.local) { ui.note('Ese video es del teléfono: ábrelo otra vez con "Abrir un video del teléfono" y seguirá donde te quedaste.'); $('file').click(); return; }
   $('url').value = x.url;
   go(x.url);
@@ -960,5 +977,6 @@ window.__test = { parse };
 }
 </script>
 <script src="editor.js?v=3"></script>
+<script src="nube.js?v=1"></script>
 </body>
 </html>
