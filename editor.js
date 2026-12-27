@@ -106,7 +106,7 @@ async function loadClip(i, autoplay) {
   switching = true;
   const info = await clipInfo(c);
   if (!info) { switching = false; note('No encontré el video del clip ' + (i + 1) + '. Si era del teléfono, quítalo y agrégalo otra vez.'); playing = false; return; }
-  curIdx = i;
+  curIdx = i; lastT = -1;
   const keep = !!(MR.P && MR.P.native && isNativeKind(info.kind));
   try { await MR.start(info, { project: true, at: c.in || 0, noResume: true, noHist: true, autoplay: !!autoplay, keep }); }
   finally { switching = false; }
@@ -436,7 +436,7 @@ $('addCur').addEventListener('click', async () => {
     if (!MR.lastFile) { note('Vuelve a abrir ese video del teléfono y prueba otra vez.'); return; }
     c = await addClipFromFile(MR.lastFile);
   } else {
-    c = { id: uid(), src: { kind: 'link', url: cur.url }, title: (P.st.title || cur.title || cur.site || 'Video').slice(0, 80), in: 0, out: 0, fade: false, fx: -1 };
+    c = { id: uid(), src: { kind: 'link', url: cur.url }, title: (P.st.title || cur.title || fileName(cur.url) || cur.site || 'Video').slice(0, 80), in: 0, out: 0, fade: false, fx: -1 };
     proj.clips.push(c);
   }
   save();
@@ -446,6 +446,9 @@ $('addCur').addEventListener('click', async () => {
   await loadClip(clipIndex(c.id), false);
 });
 
+function fileName(u) {
+  try { const n = decodeURIComponent(new URL(u).pathname.split('/').pop() || ''); return /\.[a-z0-9]{2,5}$/i.test(n) ? n : ''; } catch (e) { return ''; }
+}
 /* ---------- Capas: eventos ---------- */
 function nowInSel() {
   const i = clipIndex(selClip);
