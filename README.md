@@ -11,6 +11,8 @@ Reproductor de video propio: pegas el link de un video, o el código de Insertar
 - Velocidad de 0.25x a 3x, saltos de 10 segundos, modo cine y pantalla completa.
 - Filtro de imagen: brillo, contraste, color y nitidez, con preajustes.
 - Recuerda dónde te quedaste en cada video y guarda una lista de recientes.
+- Editor de efectos: une varios videos, recorta el inicio y el final de cada uno, pon imágenes y textos encima y agrega botones interactivos que saltan a otro momento, a otro video o a una página.
+- Guarda los proyectos del editor en el mismo dispositivo y exporta el video final con los efectos cuando los clips son del teléfono o links directos.
 
 Funciona en el navegador, sin instalar nada.
 

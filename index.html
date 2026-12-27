@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mi reproductor</title>
-<meta name="claude:search" content="Un reproductor de video propio: pegas el link de un video de YouTube, Vimeo, Dailymotion o un archivo directo (.mp4, .webm, .m3u8) y se ve con controles personalizados. Tiene velocidad de 0.25x a 3x, filtro de imagen (brillo, contraste, color, nitidez), saltos de 10 segundos, modo cine, recuerda dónde te quedaste y guarda una lista de videos recientes. Diseño oscuro tipo sala de cine, pensado para el celular.">
+<meta name="claude:search" content="Un reproductor de video propio: pegas el link de un video de YouTube, Vimeo, Dailymotion o un archivo directo (.mp4, .webm, .m3u8) y se ve con controles personalizados. Tiene un editor para unir clips y poner imágenes, textos y botones interactivos, velocidad de 0.25x a 3x, filtro de imagen (brillo, contraste, color, nitidez), saltos de 10 segundos, modo cine, recuerda dónde te quedaste y guarda una lista de videos recientes. Diseño oscuro tipo sala de cine, pensado para el celular.">
 <meta name="theme-color" content="#141217">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -90,6 +90,59 @@ form{display:flex;gap:8px}
 .sl input:disabled{opacity:.35}
 .fxn{margin:6px 0 0;font-size:13px;color:var(--mut)}
 .ic.txt.on{background:var(--s2)}
+.layers{position:absolute;inset:0;pointer-events:none;container-type:size;overflow:hidden}
+.layers[hidden],.ly[hidden],.endcard[hidden]{display:none}
+.ly{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;line-height:1.15;white-space:pre-wrap;text-align:center;max-width:96%;user-select:none;-webkit-user-select:none;touch-action:none}
+.ly img{display:block;width:100%;height:auto;pointer-events:none}
+.ly.tx{font-family:Outfit,system-ui,sans-serif;font-weight:700;padding:.3em .55em;border-radius:.45em}
+.ly.act{cursor:pointer}
+.ly.sel{outline:2px dashed #fff;outline-offset:3px}
+.ly.bg-none{text-shadow:0 1px 4px rgba(0,0,0,.8)}
+.ly.bg-dark{background:rgba(0,0,0,.62)}
+.ly.bg-light{background:rgba(255,255,255,.88)}
+.ly.bg-acc{background:#ff5470}
+.ed{margin-top:22px;padding:16px;border-radius:18px;background:var(--s1);border:1px solid var(--line)}
+.ed[hidden]{display:none}
+.edh{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.edp{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.edp input,.edp select,.lyf input[type=text],.lyf input[type=url],.lyf select,.lyf textarea,.cf input[type=text],.cf select{height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-size:16px;color:var(--ink)}
+.lyf textarea{height:auto;min-height:64px;padding:10px 12px;resize:vertical;width:100%}
+.edp input{width:12em}
+.edlead{margin:8px 0 12px;color:var(--mut);font-size:15px}
+.edcols{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px}
+.card h3{font:600 18px Outfit,sans-serif;margin:0 0 10px}
+.mut{color:var(--mut);font-weight:500;font-size:14px}
+.adds{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.adds .file{background:var(--s1);font-size:14px;font-weight:700}
+.clips,.lys{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.clips li,.lys li{border:1px solid var(--line);border-radius:12px;background:var(--s1);overflow:hidden}
+.clips li.on,.lys li.on{border-color:var(--acc)}
+.ch{display:flex;align-items:center;gap:4px}
+.ch .pick{flex:1;text-align:start;background:none;border:0;padding:10px 12px;display:grid;gap:2px;min-height:48px}
+.ch .pick b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ch .pick span{font-size:13px;color:var(--mut)}
+.mini{width:40px;height:40px;border-radius:10px;border:0;background:none;color:var(--mut);font-size:18px;flex:none}
+.mini:hover{background:var(--s2);color:var(--ink)}
+.cf,.lyf{display:grid;gap:8px;padding:10px 12px 12px;border-top:1px solid var(--line)}
+.fr{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px}
+.fr>span:first-child{min-width:6.5em;color:var(--mut)}
+.tin{width:5.5em!important;text-align:center;font-variant-numeric:tabular-nums}
+.sm{min-height:40px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--s2);font-weight:700;font-size:13px}
+.fr input[type=range]{flex:1;min-width:120px;accent-color:var(--acc);height:32px}
+.fr input[type=color]{width:44px;height:40px;border:1px solid var(--line);border-radius:10px;background:none;padding:2px}
+.ck{display:flex;gap:8px;align-items:center;font-size:14px;min-height:40px}
+.ck input{width:20px;height:20px;accent-color:var(--acc)}
+.edact{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.exp{margin-top:12px;padding:12px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.exp[hidden]{display:none}
+.expbar{height:8px;border-radius:4px;background:var(--s2);overflow:hidden}
+.expbar i{display:block;height:100%;width:0;background:var(--acc)}
+.exp p{margin:8px 0;font-size:14px;color:var(--mut)}
+.exp a,.exp button{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;background:var(--acc);color:var(--acc-ink);font-weight:700;text-decoration:none;border:0}
+.exp button.sec{background:var(--s2);color:var(--ink);border:1px solid var(--line)}
+.endcard{position:absolute;inset:0;display:grid;place-items:center;background:rgba(10,8,12,.8);pointer-events:auto}
+.endcard button{min-height:48px;padding:0 20px;border-radius:14px;border:0;background:var(--acc);color:var(--acc-ink);font-weight:700;font-size:16px}
 .note{margin:6px 2px 0;min-height:1.4em;font-size:13px;color:var(--mut)}
 #player.cine{position:fixed;inset:0;z-index:50;background:#000;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 #player.cine .stage{flex:1;aspect-ratio:auto;border-radius:0}
@@ -128,6 +181,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 calc(18px + env(safe-area
     <button class="btn main" type="submit" id="go">Ver</button>
   </form>
   <div class="alt">
+    <button class="file" type="button" id="edOpen" aria-expanded="false" aria-controls="ed"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 17.3V21h3.7L17.8 9.9l-3.7-3.7L3 17.3Zm17.7-10.2a1 1 0 0 0 0-1.4l-2.3-2.3a1 1 0 0 0-1.4 0l-1.8 1.8 3.7 3.7 1.8-1.8Z"/></svg>Editor de efectos</button>
     <label class="file"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 4h10l6 6v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm9 1.5V11h5.5L13 5.5ZM9 13v6l5-3-5-3Z"/></svg>Abrir un video del teléfono<input id="file" type="file" accept="video/*,.mkv,.m3u8"></label>
   </div>
 </header>
@@ -138,6 +192,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 calc(18px + env(safe-area
     <div class="screen" id="screen"></div>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="sharp" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%"><feConvolveMatrix id="km" order="3" preserveAlpha="true" edgeMode="duplicate" kernelMatrix="0 0 0 0 1 0 0 0 0"/></filter></svg>
     <div id="tap" aria-hidden="true"><div class="flash l" id="fl">−10</div><div class="flash r" id="fr">+10</div></div>
+    <div class="layers" id="layers"></div>
     <div class="empty" id="empty">
       <div>
         <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="none" stroke="#ff5470" stroke-width="4" stroke-dasharray="6 10"/><circle cx="60" cy="60" r="42" fill="#ff5470"/><path d="M50 40v40l32-20z" fill="#1a0a0e"/></svg>
@@ -178,6 +233,40 @@ footer{border-top:1px solid var(--line);padding:18px 0 calc(18px + env(safe-area
   </section>
 </div>
 
+<section class="ed" id="ed" hidden aria-label="Editor de efectos">
+  <div class="edh">
+    <h2>Editor de efectos</h2>
+    <div class="edp"><input id="pname" type="text" aria-label="Nombre del proyecto" maxlength="60"><select id="plist" aria-label="Tus proyectos"></select><button class="btn" type="button" id="pnew">Nuevo</button><button class="link" type="button" id="pdel">Borrar proyecto</button></div>
+  </div>
+  <p class="edlead">Une tus clips, recórtalos, ponles imágenes, textos y botones que se tocan. Todo se guarda en este teléfono.</p>
+  <div class="edcols">
+    <div class="card">
+      <h3>Clips</h3>
+      <ol class="clips" id="clips"></ol>
+      <div class="adds">
+        <label class="file">Agregar del teléfono<input id="addFile" type="file" accept="video/*" multiple></label>
+        <button class="file" type="button" id="addCur">Agregar el video abierto</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Capas <span class="mut" id="clipN"></span></h3>
+      <div class="adds">
+        <label class="file">Imagen<input id="addImg" type="file" accept="image/*"></label>
+        <button class="file" type="button" id="addText">Texto</button>
+        <button class="file" type="button" id="addBtn">Botón</button>
+      </div>
+      <ul class="lys" id="lys"></ul>
+      <div id="lyEd"></div>
+    </div>
+  </div>
+  <div class="edact">
+    <button class="btn main" type="button" id="playProj">Ver mi video</button>
+    <button class="btn" type="button" id="exportV">Exportar video</button>
+  </div>
+  <div class="exp" id="exp" hidden><div class="expbar"><i id="expI"></i></div><p id="expT"></p><div class="acts" id="expA"></div></div>
+  <p class="fxn" id="edNote"></p>
+</section>
+
 <section class="recent">
   <div class="hd"><h2>Recientes</h2><button class="link" id="clear" type="button">Borrar todo</button></div>
   <ul id="list"></ul>
@@ -198,6 +287,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 calc(18px + env(safe-area
     <li><kbd>&lt;</kbd> <kbd>&gt;</kbd> bajar o subir la velocidad</li>
     <li><kbd>M</kbd> silencio, <kbd>F</kbd> pantalla completa, <kbd>C</kbd> modo cine, <kbd>0</kbd> a <kbd>9</kbd> ir al 0 % a 90 %</li>
     <li>El botón Imagen ajusta brillo, contraste, color y nitidez, con preajustes. Se guarda para los próximos videos.</li>
+    <li>Editor de efectos: une videos, recórtalos y ponles imágenes, textos y botones que llevan a otro momento o a otro clip.</li>
     <li>En el celular, toca dos veces a la izquierda o derecha del video para saltar 10 segundos.</li>
   </ul></div>
 </section>
@@ -225,6 +315,7 @@ const fmt = s => {
   return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(x).padStart(2, '0');
 };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MR = window.MR = { hooks: {}, lastFile: null };
 const scripts = {};
 function loadScript(src) {
   if (!scripts[src]) scripts[src] = new Promise((res, rej) => {
@@ -294,23 +385,26 @@ const nameFromUrl = url => { try { const n = decodeURIComponent(new URL(url).pat
 const screen = $('screen');
 function newState() { return { t: 0, d: 0, paused: true, rate: 1, muted: false, title: '', rates: RATES.slice(), seekable: true, ended: false }; }
 
+let spare = null;
 function nativePlayer(src, opts) {
-  const v = document.createElement('video');
+  const v = spare || document.createElement('video');
+  spare = null;
   v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', '');
   v.playsInline = true; v.preload = 'metadata'; v.controls = false;
   if ('preservesPitch' in v) v.preservesPitch = true;
   screen.append(v);
   const st = newState();
   let hls = null;
+  const ac = new AbortController(), sig = { signal: ac.signal };
   const sync = () => { st.t = v.currentTime || 0; st.d = isFinite(v.duration) ? v.duration : 0; st.paused = v.paused; st.rate = v.playbackRate; st.muted = v.muted; st.seekable = isFinite(v.duration) && v.duration > 0; };
-  ['timeupdate', 'play', 'pause', 'durationchange', 'ratechange', 'volumechange', 'seeked'].forEach(e => v.addEventListener(e, () => { sync(); ui.render(); }));
-  v.addEventListener('waiting', () => ui.busy(true));
-  v.addEventListener('playing', () => ui.busy(false));
-  v.addEventListener('canplay', () => ui.busy(false));
-  v.addEventListener('ended', () => { st.ended = true; sync(); ui.ended(); });
+  ['timeupdate', 'play', 'pause', 'durationchange', 'ratechange', 'volumechange', 'seeked'].forEach(e => v.addEventListener(e, () => { sync(); ui.render(); }, sig));
+  v.addEventListener('waiting', () => ui.busy(true), sig);
+  v.addEventListener('playing', () => ui.busy(false), sig);
+  v.addEventListener('canplay', () => ui.busy(false), sig);
+  v.addEventListener('ended', () => { st.ended = true; sync(); ui.ended(); }, sig);
   const ready = new Promise((res, rej) => {
-    v.addEventListener('loadedmetadata', () => { sync(); res(); }, { once: true });
-    v.addEventListener('error', () => rej(new Error('media')), { once: true });
+    v.addEventListener('loadedmetadata', () => { sync(); res(); }, { once: true, signal: ac.signal });
+    v.addEventListener('error', () => rej(new Error('media')), { once: true, signal: ac.signal });
     if (opts.hls && !v.canPlayType('application/vnd.apple.mpegurl')) {
       loadScript(HLS_JS).then(() => {
         if (!window.Hls || !Hls.isSupported()) return rej(new Error('nohls'));
@@ -327,7 +421,13 @@ function nativePlayer(src, opts) {
     seek(t) { v.currentTime = Math.max(0, Math.min(t, st.d || t)); },
     setRate(r) { v.playbackRate = r; v.defaultPlaybackRate = r; return Promise.resolve(r); },
     mute(b) { v.muted = b; },
-    destroy() { try { hls && hls.destroy(); } catch (e) {} v.pause(); v.removeAttribute('src'); v.load(); v.remove(); }
+    destroy(keep) {
+      ac.abort();
+      try { hls && hls.destroy(); } catch (e) {}
+      v.pause();
+      if (keep) { v.remove(); spare = v; return; }
+      v.removeAttribute('src'); v.load(); v.remove();
+    }
   };
 }
 
@@ -478,10 +578,11 @@ const ui = {
   },
   busy(b) { $('spin').classList.toggle('on', !!b); },
   note(t) { $('note').textContent = t || ''; },
-  titled() { if (cur && P && P.st.title) { addHist(cur, P.st.title); document.title = P.st.title + ' · Mi reproductor'; } },
+  titled() { if (cur && P && P.st.title && !cur.noSave) { addHist(cur, P.st.title); document.title = P.st.title + ' · Mi reproductor'; } },
   ended() {
     ui.render();
-    if (cur) { const pos = store.get('pos', {}); delete pos[cur.key]; store.set('pos', pos); renderHist(); }
+    if (MR.hooks.ended && MR.hooks.ended()) return;
+    if (cur && !cur.noSave) { const pos = store.get('pos', {}); delete pos[cur.key]; store.set('pos', pos); renderHist(); }
   }
 };
 
@@ -502,10 +603,12 @@ function showMsg(title, text, url, retry) {
   $('msg').hidden = false;
   ui.busy(false);
 }
-function teardown() {
+function teardown(keep) {
   saveNow();
   clearInterval(saveTimer);
-  if (P) { try { P.destroy(); } catch (e) {} }
+  if (P) { try { P.destroy(keep && P.native); } catch (e) {} }
+  if (!keep && spare) { try { spare.removeAttribute('src'); spare.load(); } catch (e) {} spare = null; }
+  screen.style.transition = ''; screen.style.opacity = '';
   P = null;
   screen.textContent = '';
   $('msg').hidden = true; $('resume').hidden = true;
@@ -535,15 +638,16 @@ function errorText(e, info) {
 
 async function start(info, opts) {
   opts = opts || {};
-  teardown();
+  if (!opts.project && MR.hooks.leave) MR.hooks.leave();
+  teardown(!!opts.keep);
   const my = ++session;
   cur = info;
   $('empty').hidden = true;
   ui.busy(true);
   const pos = store.get('pos', {});
   const saved = pos[info.key];
-  let resumeAt = info.start || 0;
-  if (!resumeAt && saved && saved.t > 5 && (!saved.d || saved.t < saved.d - 15)) resumeAt = saved.t;
+  let resumeAt = opts.at || info.start || 0;
+  if (!resumeAt && !opts.noResume && saved && saved.t > 5 && (!saved.d || saved.t < saved.d - 15)) resumeAt = saved.t;
   try {
     if (info.kind === 'youtube') P = ytPlayer(info, resumeAt);
     else if (info.kind === 'vimeo') P = vimeoPlayer(info, resumeAt);
@@ -554,13 +658,14 @@ async function start(info, opts) {
   } catch (e) {
     if (my !== session) return;
     const [t, x] = errorText(e, info);
+    if (MR.hooks.failed) MR.hooks.failed(info);
     if (P) { try { P.destroy(); } catch (er) {} P = null; }
     showMsg(t, x, info.local ? null : info.url, info.kind === 'guess' ? Object.assign({}, info, { kind: 'embed', key: 'e:' + info.url }) : null);
     return;
   }
   if (my !== session) return;
   ui.busy(false);
-  addHist(info, P.st.title || info.title || '');
+  if (!opts.noHist) addHist(info, P.st.title || info.title || '');
   if (P.st.title) document.title = P.st.title + ' · Mi reproductor';
   if (P.limited) {
     enableControls(false, true);
@@ -574,19 +679,20 @@ async function start(info, opts) {
       mediaSession(info);
     }
     applyRate(rate, true);
-    if (resumeAt > 0 && !info.start) {
+    if (resumeAt > 0 && !info.start && !opts.at) {
       $('resumeT').textContent = 'Seguí donde te quedaste: ' + fmt(resumeAt);
       $('resume').hidden = false;
       setTimeout(() => { if (my === session) $('resume').hidden = true; }, 8000);
     }
     if (opts.autoplay !== false) P.play();
   }
+  if (MR.hooks.started) MR.hooks.started(info, opts);
   saveTimer = setInterval(() => { if (P && !P.st.paused) saveNow(); }, 4000);
   renderHist();
 }
 
 function saveNow() {
-  if (!P || !cur || P.limited) return;
+  if (!P || !cur || P.limited || cur.noSave) return;
   if (P.poll) P.poll();
   const s = P.st;
   if (!s.d || s.t < 3) return;
@@ -656,10 +762,12 @@ if (isSafari) {
   $('fxNote').textContent = 'En iPhone y Safari la nitidez no está disponible, porque ese navegador no aplica ese filtro a los videos. Brillo, contraste y color sí funcionan. El filtro no puede agregar detalle que el video no trae.';
 }
 $('pre').innerHTML = PRESETS.map((p, i) => `<button type="button" data-p="${i}">${p[0]}</button>`).join('');
+let fxOverride = null;
+const fxCss = f => (f.b !== 100 || f.c !== 100 || f.s !== 100) ? `brightness(${f.b / 100}) contrast(${f.c / 100}) saturate(${f.s / 100})` : '';
 function applyFx() {
-  const n = isSafari ? 0 : fx.n;
-  let css = '';
-  if (fx.b !== 100 || fx.c !== 100 || fx.s !== 100) css = `brightness(${fx.b / 100}) contrast(${fx.c / 100}) saturate(${fx.s / 100})`;
+  const F = fxOverride || fx;
+  const n = isSafari ? 0 : F.n;
+  let css = fxCss(F);
   if (n > 0) {
     const k = n / 100 * 0.9;
     const kk = k.toFixed(3);
@@ -734,6 +842,7 @@ $('file').addEventListener('change', e => {
   if (!f) return;
   if (localUrl) URL.revokeObjectURL(localUrl);
   localUrl = URL.createObjectURL(f);
+  MR.lastFile = f;
   const hls = /\.m3u8$/i.test(f.name);
   start({ kind: hls ? 'hls' : 'file', src: localUrl, url: '', local: true, title: f.name, key: 'local:' + f.name + ':' + f.size, site: 'Video del teléfono' });
   e.target.value = '';
@@ -811,7 +920,7 @@ $('tap').addEventListener('click', e => {
 function flash(id) { const el = $(id); el.classList.add('show'); setTimeout(() => el.classList.remove('show'), 450); }
 
 document.addEventListener('keydown', e => {
-  if (e.target.closest && e.target.closest('input[type=text],textarea')) return;
+  if (e.target.closest && e.target.closest('input[type=text],input[type=url],textarea,select,#ed,#fxp')) return;
   if (e.metaKey || e.ctrlKey || e.altKey) return;
   const k = e.key;
   if (k === 'Escape' && $('player').classList.contains('cine')) { setCine(false); return; }
@@ -827,7 +936,7 @@ document.addEventListener('keydown', e => {
   else if (/^[0-9]$/.test(k) && P.st.d && !P.limited) { P.seek(P.st.d * +k / 10); P.st.t = P.st.d * +k / 10; ui.render(); }
 });
 
-setInterval(() => { if (P && P.poll) { P.poll(); ui.render(); } }, 250);
+setInterval(() => { if (P && P.poll) { P.poll(); ui.render(); } if (MR.hooks.tick) MR.hooks.tick(); }, 200);
 document.addEventListener('visibilitychange', () => { if (document.hidden) saveNow(); });
 addEventListener('pagehide', saveNow);
 
@@ -838,8 +947,17 @@ try {
   if (given) { $('url').value = given; go(given); }
 } catch (e) {}
 
+Object.assign(MR, {
+  start, teardown, parse, store, fmt, esc, ui, skip, toggle, PRESETS, fxCss, isSafari, screen,
+  setFxOverride(f) { fxOverride = f; applyFx(); }
+});
+Object.defineProperties(MR, {
+  P: { get() { return P; }, configurable: true },
+  cur: { get() { return cur; }, configurable: true }
+});
 window.__test = { parse };
 }
 </script>
+<script src="editor.js"></script>
 </body>
 </html>
